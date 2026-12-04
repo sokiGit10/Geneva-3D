@@ -85,8 +85,8 @@ And here is why it was worth it, the street seen from inside the museum:
 
 ### The roofs
 
-You can't photograph roofs from the street, so I used two other sources: a 4 cm per pixel aerial map of the
-area, and the city's 2025 laser survey of every surface (one height every 20 cm). The official 3D buildings only
+You can't photograph roofs from the street, so I used two other sources: the canton's 4 cm per pixel aerial
+photos (2024), and its 2025 laser survey of every surface (one height every 20 cm). The official 3D buildings only
 have flat roof planes. I subtract those planes from the laser heights, and everything that sticks out shows up
 in colour: chimneys, dormers, glass roofs, little rooftop rooms. Each blob gets measured (footprint, height above
 the roof) and rebuilt as real geometry. The map then tells me what it's made of (zinc, glass, tiles) and its exact
@@ -181,6 +181,9 @@ Chaque cote vient des plans ; seule l'apparence (matériaux, végétation, lumi�
 Les plans et les fichiers de travail restent privés, ce dépôt est une vitrine.
 
 ---
+
+Data used for the roofs and the city around the museum: orthophotos 2024, LiDAR 2025 and 3D buildings from the
+SITG (Système d'information du territoire à Genève), open data, © SITG.
 
 © 2026 sokiGit10. All rights reserved. Please don't reuse, copy or redistribute the images or the code without
 asking me first. The building and its plans are the work of their architects, and none of the plans are published here.

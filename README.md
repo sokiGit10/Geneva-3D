@@ -41,8 +41,8 @@ After that: facade bands, pillars and plaster, checked against the elevations an
 
 I put the camera where the architect's own perspective was taken from and tried to get the same
 feeling. The geometry didn't move at all. I only worked on the light, the exposure, the floor and the
-furniture materials, one step at a time. I first tried a terrazzo floor, then went back to the plan: the room
-stamp says "chape nouvelle, chauffante" (new heated screed), so it's now a waxed cement screed.
+furniture materials, one step at a time. The floor is a waxed cement screed, because that's what the plan says:
+the room stamp reads "chape nouvelle, chauffante" (new heated screed).
 
 ### The street
 

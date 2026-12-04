@@ -1,69 +1,69 @@
-# Geneva 3D — a museum rebuilt from its architectural plans
+# Geneva 3D
 
 ![The ground-floor hall](images/hero_hall.jpg)
 
-A 3D digital twin of a contemporary art museum building in Geneva (Switzerland) and the city block around it,
-built in **Blender** from the architect's **DXF plans**, with an **EnergyPlus** thermal model of the same building.
+I'm rebuilding a contemporary art museum in Geneva in 3D, along with the block around it. Everything is done
+in Blender, straight from the architect's DXF plans, and the same geometry feeds an EnergyPlus thermal model
+of the building.
 
-The rule of the project: **nothing is invented.** Every wall, slab, window, stair and level comes from a
-line, a hatch or a dimension on the plans. When the plans don't settle something, the model is left unchanged
-and the question goes on a list for the architect. Only the look (materials, grass, lighting) is a free artistic choice.
+The one rule I stick to: nothing gets invented. Every wall, slab, window, stair and floor level comes from a
+line, a hatch or a dimension on the plans. If the plans don't say, I leave the model alone and write the
+question down for the architect. The only things I allow myself to choose freely are the looks (materials,
+grass, lighting).
 
-> The plans, the model files and the build scripts stay private. This repository is a showcase: renders,
-> the method and two small generic tools.
+The plans, the .blend files and the build scripts stay private. This repo is just a window into the project:
+renders, how I work, and two small tools.
 
----
-
-## In numbers
+## Some numbers
 
 | | |
 |---|---|
-| Python scripts written for the pipeline | **219** (≈ 33 000 lines) |
-| Control renders made to check the model against plans and photos | **≈ 590** |
-| Site photos taken around the building, used to check the model | **1 013** |
-| Neighbouring buildings modelled, facade by facade | **14** |
-| Time from the first volume to the detailed hall and street | **one week** (27.11 → 03.12.2026) |
+| Python scripts in the pipeline | 219 (about 33,000 lines) |
+| Control renders to check the model against plans and photos | about 590 |
+| Photos I took around the building | 1,013 |
+| Neighbouring buildings modelled, facade by facade | 14 |
+| From the first box to the detailed hall and street | one week (27.11 to 03.12.2026) |
 
----
+## How it evolved
 
-## Evolution
-
-### The building: from a box to the real facades
+### The building
 
 ![Building evolution](images/evo_building.jpg)
 
-- **27.11** — floor outlines read from the DXF plans, extruded into a first volume.
-- **28.11** — real window frames, slab levels, stairs and doors, all read from the plan layers; green roof.
-- **01.12** — facade bands, pillars and plaster, checked against elevations and site photos.
+27.11: I read the floor outlines from the DXF plans and extruded a first volume.
 
-### The ground-floor hall: matching the architect's own perspective
+28.11: real window frames, slab levels, stairs and doors, all taken from the plan layers, plus the green roof.
+
+01.12: facade bands, pillars and plaster, checked against the elevations and my site photos.
+
+### The ground-floor hall
 
 ![Hall: first render and tuned render](images/evo_hall.jpg)
 
-On 01.12 the camera was set to the architect's published viewpoint. The geometry stayed exactly as on the plans:
-only lighting, exposure, the terrazzo floor and the furniture materials were tuned, one step at a time.
+On 01.12 I put the camera where the architect's own perspective was taken from and tried to get the same
+feeling. The geometry didn't move at all. I only worked on the light, the exposure, the terrazzo floor and the
+furniture materials, one step at a time.
 
 ![Terrazzo detail](images/detail_terrazzo.jpg)
 
-### The street: every neighbour, one facade at a time
+### The street
 
-The windows of the hall look onto the street, so the facades seen from inside had to be right too.
-Each one was rebuilt from site photos and official city data, then corrected version after version.
+The hall has big windows onto the street, so what you see through them had to be right as well. I rebuilt
+each neighbouring facade from my photos and the city's open data, and kept correcting it until it matched.
+This one took 32 versions:
 
 ![One neighbouring facade, versions 3, 24 and 32](images/evo_neighbour_A.jpg)
 
 ![Neighbouring buildings](images/neighbours_1.jpg)
 ![Neighbouring buildings](images/neighbours_2.jpg)
 
-The payoff, seen from inside the museum:
+And here is why it was worth it, the street seen from inside the museum:
 
 ![The street seen from the hall](images/view_from_hall.jpg)
 
 ### The roofs (03.12)
 
 ![Roofs of the block](images/roofs.jpg)
-
----
 
 ## Gallery
 
@@ -80,8 +80,6 @@ The payoff, seen from inside the museum:
 | ![](images/int_cutaway_R2.jpg) | ![](images/check_roofs.jpg) |
 | Cutaway at level 2 | Roofs and solar panels |
 
----
-
 ## How it works
 
 ```mermaid
@@ -91,53 +89,51 @@ flowchart LR
     C --> D[geometry.json<br/>single source of truth]
     D --> E[Blender scripts<br/>one script per element]
     D --> F[OpenStudio / EnergyPlus<br/>thermal model]
-    P[1 013 site photos<br/>+ city open data] --> E
+    P[1,013 site photos<br/>+ city open data] --> E
     E --> G[Control renders]
     G -->|mismatch?<br/>back to the plans| C
 ```
 
-1. **Read the plans.** A small dependency-free DXF reader ([`tools/dxf_reader.py`](tools/dxf_reader.py)) pulls lines,
-   polylines, arcs, texts, blocks and hatches out of each plan, by layer.
-2. **Extract.** One script per family of elements (walls, windows, doors, stairs, beams, slabs, roof...) writes clean
-   geometry with the plan coordinates and the levels read from the sections.
-3. **Build.** Blender scripts rebuild each element from that geometry. Every script can be replayed from zero, in order.
-4. **Check.** Every change ends with control renders compared with the plans, the sections and the site photos. When
-   something looks wrong, the fix has to come from the plans too, never from "what looks right".
-5. **Simulate.** The same geometry feeds a 12-zone hourly EnergyPlus model (via OpenStudio / Honeybee) with Geneva
-   weather data, set up against the building's official energy calculation.
+First I read the plans. I wrote a small DXF reader with no dependencies ([`tools/dxf_reader.py`](tools/dxf_reader.py))
+that pulls lines, polylines, arcs, texts, blocks and hatches out of each plan, layer by layer.
 
-### Working with an AI coding partner
+Then each family of elements (walls, windows, doors, stairs, beams, slabs, roof...) has its own extraction script,
+which keeps the plan coordinates and the levels read from the sections. Blender scripts rebuild everything from
+that, and the whole thing can be replayed from zero.
 
-The whole pipeline was built with **Claude Code**, with Blender driven live through MCP. The project
-rules live in a `CLAUDE.md` file that the agent reads at every session. Rule n°1: *read the plans before any
-action, quote the document and the values used, and never invent a dimension.* There is also a small tool
-([`tools/blender_where_am_i_looking.py`](tools/blender_where_am_i_looking.py)) that turns "look at this
-screenshot" into exact plan coordinates, so the agent always checks the right place on the plans.
+After every change I make control renders and compare them with the plans, the sections and my photos. When
+something looks off, the fix has to come from the plans too, not from what "looks right".
 
----
+The same geometry goes into a 12-zone hourly EnergyPlus model (through OpenStudio and Honeybee) with Geneva
+weather data, set up against the building's official energy calculation.
 
-## In this repository
+### Working with Claude Code
+
+I built the pipeline with Claude Code, driving Blender live through MCP. The project rules live in a `CLAUDE.md`
+that the agent reads every session, and the first one is: read the plans before doing anything, quote the
+document and the values you used, never invent a dimension.
+
+When I send a screenshot and say "look here", [`tools/blender_where_am_i_looking.py`](tools/blender_where_am_i_looking.py)
+gives the exact plan coordinates of what I'm looking at, so the right part of the plans gets checked.
+
+## What's in this repo
 
 | Path | What it is |
 |---|---|
 | `images/` | Renders and evolution strips |
-| [`tools/dxf_reader.py`](tools/dxf_reader.py) | Dependency-free DXF reader: entities by layer, hatches, areas |
+| [`tools/dxf_reader.py`](tools/dxf_reader.py) | DXF reader with no dependencies: entities by layer, hatches, areas |
 | [`tools/blender_where_am_i_looking.py`](tools/blender_where_am_i_looking.py) | Prints where each Blender 3D view is looking, in plan coordinates |
 
-Not included, on purpose: the architectural plans, the Blender files, the build and extraction scripts,
-the energy model and its results.
-
----
+Left out on purpose: the plans, the Blender files, the build and extraction scripts, the energy model and its results.
 
 ## En français
 
-Copie 3D d'un musée d'art contemporain de Genève et de son quartier, construite dans Blender uniquement
-à partir des plans DXF de l'architecte, avec un modèle thermique EnergyPlus du même bâtiment. La règle :
-rien d'inventé. Chaque cote vient des plans, et seule l'apparence (matériaux, végétation, lumière) est un choix libre.
-Les plans et les fichiers de travail restent privés. Ce dépôt est une vitrine.
+Je reconstruis en 3D un musée d'art contemporain de Genève et son quartier, dans Blender, uniquement à partir
+des plans DXF de l'architecte, avec un modèle thermique EnergyPlus du même bâtiment. Ma règle : rien d'inventé.
+Chaque cote vient des plans ; seule l'apparence (matériaux, végétation, lumière) est un choix libre.
+Les plans et les fichiers de travail restent privés, ce dépôt est une vitrine.
 
 ---
 
-© 2026 sokiGit10. All rights reserved. The images and code in this repository may not be reused,
-copied or redistributed without permission. The building and its plans are the work of their architects;
-no plan is published here.
+© 2026 sokiGit10. All rights reserved. Please don't reuse, copy or redistribute the images or the code without
+asking me first. The building and its plans are the work of their architects, and none of the plans are published here.

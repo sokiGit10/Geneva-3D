@@ -22,7 +22,6 @@ renders, how I work, and two small tools.
 | Control renders to check the model against plans and photos | about 590 |
 | Photos I took around the building | 1,013 |
 | Neighbouring buildings modelled, facade by facade | 14 |
-| From the first box to the detailed hall and street | one week (27.11 to 03.12.2026) |
 
 ## How it evolved
 
@@ -30,17 +29,17 @@ renders, how I work, and two small tools.
 
 ![Building evolution](images/evo_building.jpg)
 
-27.11: I read the floor outlines from the DXF plans and extruded a first volume.
+First I read the floor outlines from the DXF plans and extruded a first volume.
 
-28.11: real window frames, slab levels, stairs and doors, all taken from the plan layers, plus the green roof.
+Then came the real window frames, slab levels, stairs and doors, all taken from the plan layers, plus the green roof.
 
-01.12: facade bands, pillars and plaster, checked against the elevations and my site photos.
+After that: facade bands, pillars and plaster, checked against the elevations and my site photos.
 
 ### The ground-floor hall
 
 ![Hall: first render and tuned render](images/evo_hall.jpg)
 
-On 01.12 I put the camera where the architect's own perspective was taken from and tried to get the same
+I put the camera where the architect's own perspective was taken from and tried to get the same
 feeling. The geometry didn't move at all. I only worked on the light, the exposure, the terrazzo floor and the
 furniture materials, one step at a time.
 
@@ -83,9 +82,16 @@ And here is why it was worth it, the street seen from inside the museum:
 
 ![The street seen from the hall](images/view_from_hall.jpg)
 
-### The roofs (03.12)
+### The roofs
 
 ![Roofs of the block](images/roofs.jpg)
+
+## What's next
+
+This is still going. The ground floor and the street are well advanced, the next big step is the upper
+floors: the ribbed ceilings, the beams that widen towards the columns and the end-grain wood block floors,
+all from the plans and sections, like the rest. On the energy side, the thermal model still has to be
+compared with the building's real HVAC data before its results mean anything.
 
 ## Gallery
 

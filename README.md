@@ -40,10 +40,9 @@ After that: facade bands, pillars and plaster, checked against the elevations an
 ![Hall: first render and tuned render](images/evo_hall.jpg)
 
 I put the camera where the architect's own perspective was taken from and tried to get the same
-feeling. The geometry didn't move at all. I only worked on the light, the exposure, the terrazzo floor and the
-furniture materials, one step at a time.
-
-![Terrazzo detail](images/detail_terrazzo.jpg)
+feeling. The geometry didn't move at all. I only worked on the light, the exposure, the floor and the
+furniture materials, one step at a time. I first tried a terrazzo floor, then went back to the plan: the room
+stamp says "chape nouvelle, chauffante" (new heated screed), so it's now a waxed cement screed.
 
 ### The street
 
@@ -64,12 +63,14 @@ the same spot, with the camera matched to the photo.
 ![Photo vs 3D, building n. 43](images/compare_5637.jpg)
 
 <details>
-<summary>Four more</summary>
+<summary>Six more</summary>
 
 ![Photo vs 3D, building A](images/compare_5626.jpg)
 ![Photo vs 3D, the old gym hall](images/compare_5600.jpg)
 ![Photo vs 3D, building H](images/compare_5601.jpg)
 ![Photo vs 3D, building n. 39](images/compare_5632.jpg)
+![Photo vs 3D, the Café des Bains](images/compare_5506.jpg)
+![Photo vs 3D, the corner building](images/compare_5487.jpg)
 
 </details>
 
@@ -84,6 +85,24 @@ And here is why it was worth it, the street seen from inside the museum:
 
 ### The roofs
 
+You can't photograph roofs from the street, so I used two other sources: a 4 cm per pixel aerial map of the
+area, and the city's 2025 laser survey of every surface (one height every 20 cm). The official 3D buildings only
+have flat roof planes. I subtract those planes from the laser heights, and everything that sticks out shows up
+in colour: chimneys, dormers, glass roofs, little rooftop rooms. Each blob gets measured (footprint, height above
+the roof) and rebuilt as real geometry. The map then tells me what it's made of (zinc, glass, tiles) and its exact
+shape.
+
+![Roof method: aerial map, laser survey, what sticks out](images/roof_method.jpg)
+
+The first roof I did this way was the row of buildings around the Café des Bains, and it set the standard for
+all the others:
+
+![Roof of row B: before, first pass, now](images/roof_evolution.jpg)
+
+![Roof of row B today](images/roof_row_B.jpg)
+
+A few details from the other roofs of the block:
+
 ![Roofs of the block](images/roofs.jpg)
 
 ## What's next
@@ -97,16 +116,16 @@ compared with the building's real HVAC data before its results mean anything.
 
 | | |
 |---|---|
-| ![](images/ext_street_corner_SW.jpg) | ![](images/ext_courtyard_east.jpg) |
-| Street corner, south-west | Courtyard facade, east |
-| ![](images/ext_glass_roof_east.jpg) | ![](images/courtyard_gate.jpg) |
-| Courtyard glass roof | Courtyard gate and passage |
-| ![](images/int_double_height_hall.jpg) | ![](images/int_floor_R2.jpg) |
-| Double-height hall | Exhibition floor, level 2 |
+| ![](images/ext_aerial.jpg) | ![](images/ext_museum_street.jpg) |
+| The museum from above: green roof and solar panels | The museum from the street |
+| ![](images/ext_courtyard.jpg) | ![](images/courtyard_gate.jpg) |
+| The courtyard and its glass roof | Courtyard gate and passage |
 | ![](images/int_hall_to_entrance.jpg) | ![](images/int_hall_mine.jpg) |
 | Hall, looking to the entrance | Hall, my own camera |
-| ![](images/int_cutaway_R2.jpg) | ![](images/check_roofs.jpg) |
-| Cutaway at level 2 | Roofs and solar panels |
+| ![](images/int_upper_floor.jpg) | |
+| An exhibition floor (next on the list) | |
+
+The light in the renders is my choice: for each view I move the sun so the facade is lit and its relief shows.
 
 ## How it works
 

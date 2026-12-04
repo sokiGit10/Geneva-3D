@@ -54,6 +54,28 @@ This one took 32 versions:
 
 ![One neighbouring facade, versions 3, 24 and 32](images/evo_neighbour_A.jpg)
 
+#### Photo vs 3D
+
+Here's how close it gets. On the left, a photo I took in the street. On the right, the 3D model rendered from
+the same spot, with the camera matched to the photo.
+
+![Photo vs 3D, building C](images/compare_5509.jpg)
+![Photo vs 3D, building G](images/compare_5759.jpg)
+![Photo vs 3D, building n. 41](images/compare_5635.jpg)
+![Photo vs 3D, building n. 43](images/compare_5637.jpg)
+
+<details>
+<summary>Four more</summary>
+
+![Photo vs 3D, building A](images/compare_5626.jpg)
+![Photo vs 3D, the old gym hall](images/compare_5600.jpg)
+![Photo vs 3D, building H](images/compare_5601.jpg)
+![Photo vs 3D, building n. 39](images/compare_5632.jpg)
+
+</details>
+
+A few more of the neighbours, from other angles:
+
 ![Neighbouring buildings](images/neighbours_1.jpg)
 ![Neighbouring buildings](images/neighbours_2.jpg)
 
